@@ -1,0 +1,58 @@
+Conclusiones y hallazgos
+
+Se realizaron pruebas exhaustivas de los endpoints de signup y login de la API de Demoblaze, estas pruebas cubrieron casos positivos y negativos ademas de edge cases. Las pruebas fueron implementadas usando Cypress.io como framework de testing.
+
+Funcinalidades correctas:
+
+Signup exitoso ya que la API permite crear nuevos usuarios correctamente
+El login fue exitoso ya que los usuarios pueden autenticarse con credenciales validas
+La API rechaza a usuarios existentes
+La API detecta usuarios inexistentes y contraseñas incorrectas
+Las respuestas regresan en un formato JSON
+
+Mejoras a implementar
+
+Validacion de entrada:
+
+La API 	acepta algunos campos vacios cuando no deberia
+Falta validación robusta de caracteres especiales
+No hay límites claros de longitud para username/password
+Los mensajes de error podrían ser mas descriptivos
+Incosistencia en algún mensajes de respuesta
+Las contraseñas se envían en texto plano HTTPS
+No hay limite aparente en los endpoints
+
+Performance (RAM: 16 gb , CPU: Ryzen 5 3400g , GPU: RTX 2060)
+Tiempo promedio de respuesta: 2 segundos
+Tiempo configurado: 10 segundos
+Tasa de éxito: 95% 
+
+Defectos encontrados:
+Defecto menor: Validación de campos vacíos
+Severidad: Baja
+Descripción: La API permite algunos campos vacíos en ciertos escenarios
+Impacto: Experiencia de usuario inconsistente
+Recomendación: Implementar validación más estricta
+
+Defecto menor: Manejo de Caracteres Especiales
+Severidad: Baja
+Descripción: Comportamiento inconsistente con caracteres especiales en username
+Impacto: Posibles problemas de encoding
+Recomendación: Definir y documentar caracteres permitidos
+
+Recomendaciones:
+
+Mejorar validaciones de entrada:
+Implementar validación obligatoria para todos los campos
+Definir límites de longitud claros
+Validar formato de caracteres permitidos
+
+Fortalecer seguridad:
+Implementar rate limiting
+Agregar validaciones adicionales de seguridad
+Considerar encriptación de passwords
+
+Mejorar documentación:
+Documentar todos los códigos de error
+Especificar límites y validaciones
+Incluir ejemplos de uso

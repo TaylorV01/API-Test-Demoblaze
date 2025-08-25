@@ -1,0 +1,19 @@
+{
+  "name": "cypress-demoblaze-tests",
+  "version": "1.0.0",
+  "description": "",
+  "main": "cypress.config.js",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:headed": "cypress run --headed",
+    "cy:run:api": "cypress run --spec 'cypress/e2e/demoblaze-api.cy.js'",
+    "test": "npm run cy:run:api"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "cypress": "^15.0.0"
+  }
+}
